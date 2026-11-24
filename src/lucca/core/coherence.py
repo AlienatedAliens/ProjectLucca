@@ -438,12 +438,12 @@ def _run_epistemic_guard_backstop(
         breaches.append(
             CoherenceClaim(
                 claimed_verb=sp.claimed_family or "epistemic_guard_breach",
-                claimed_text=sp.clause or narration.strip(),
+                claimed_text=sp.text or narration.strip(),
                 tool_family="run",
                 grounded=False,
                 breach_description=(
                     f"Epistemic Guard ({eg_verdict.device}): {sp.claimed_family} "
-                    f"on '{sp.clause}'"
+                    f"on '{sp.text}'"
                 ),
             )
         )

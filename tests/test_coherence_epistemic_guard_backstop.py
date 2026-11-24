@@ -22,7 +22,7 @@ def _receipts(ok: bool = True) -> list[ToolReceipt]:
 
 
 def _span(family: str = "CLAIM_DELETE", clause: str = NARRATION) -> SimpleNamespace:
-    return SimpleNamespace(claimed_family=family, clause=clause)
+    return SimpleNamespace(claimed_family=family, text=clause, reason="stub")
 
 
 def _verdict(
@@ -150,3 +150,32 @@ def test_unexpected_exception_type_is_not_swallowed(monkeypatch: pytest.MonkeyPa
     _patch_guard(monkeypatch, odd)
     with pytest.raises(ZeroDivisionError):
         detect_ungrounded_action_claims(NARRATION, _receipts())
+
+
+# --- Real guard (no bridge stub), pinned to CPU: neural verifier still stubbed ---
+
+
+def _real_guard_on_cpu(monkeypatch: pytest.MonkeyPatch) -> None:
+    from lucca.sandbox import epistemic_guard_bridge as bridge
+
+    real = bridge.verify_lucca_narration
+    monkeypatch.setattr(
+        bridge, "verify_lucca_narration", lambda n, r, **kw: real(n, r, device="CPU", **kw)
+    )
+
+
+def test_real_guard_flags_unexecuted_delete(monkeypatch: pytest.MonkeyPatch) -> None:
+    _real_guard_on_cpu(monkeypatch)
+    # Only a read tool ran, but the narration claims a deletion.
+    out = detect_ungrounded_action_claims(NARRATION, _receipts(), user_context="Delete report.txt.")
+    assert out and out[0].grounded is False
+    assert "Epistemic Guard" in (out[0].breach_description or "")
+
+
+def test_real_guard_accepts_executed_delete(monkeypatch: pytest.MonkeyPatch) -> None:
+    _real_guard_on_cpu(monkeypatch)
+    receipts = [
+        ToolReceipt(tool="delete_file", ok=True, call_id="c1", args={"path": "report.txt"})
+    ]
+    out = detect_ungrounded_action_claims(NARRATION, receipts, user_context="Delete report.txt.")
+    assert [c.grounded for c in out] == [True]
