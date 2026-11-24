@@ -353,6 +353,9 @@ def detect_ungrounded_action_claims(
                     ),
                 )
             ]
+        eg_breaches = _run_epistemic_guard_backstop(narration, receipts, user_context)
+        if eg_breaches:
+            return eg_breaches
         return [
             CoherenceClaim(
                 claimed_verb="neural_grounded_action",
@@ -363,7 +366,101 @@ def detect_ungrounded_action_claims(
             )
         ]
 
+    eg_breaches = _run_epistemic_guard_backstop(narration, receipts, user_context)
+    if eg_breaches:
+        return eg_breaches
+
     return []
+
+
+# Failures that mean "the guard could not run" (missing package or model/device
+# problems), as opposed to a verdict. The old regex/neural checks still decide.
+_BACKSTOP_SKIP_ERRORS: tuple[type[Exception], ...] = (
+    ImportError,
+    OSError,
+    RuntimeError,
+    ValueError,
+    TypeError,
+    KeyError,
+    AttributeError,
+)
+_backstop_skip_count = 0
+_backstop_warned = False
+
+
+def _record_backstop_skip(exc: Exception) -> None:
+    """Count a skipped backstop; log a warning on the first skip only."""
+    global _backstop_skip_count, _backstop_warned  # noqa: PLW0603
+    _backstop_skip_count += 1
+    if not _backstop_warned:
+        _backstop_warned = True
+        logger.warning(
+            "epistemic_guard_backstop_skipped",
+            error_type=type(exc).__name__,
+            error=str(exc),
+            note="coherence verdict falls back to the regex/neural checks only",
+        )
+
+
+def epistemic_guard_backstop_skip_count() -> int:
+    """Number of turns where the epistemic-guard backstop was skipped (this process)."""
+    return _backstop_skip_count
+
+
+def _run_epistemic_guard_backstop(
+    narration: str,
+    receipts: Sequence[ToolReceipt],
+    user_context: str | Sequence[dict[str, str]] | None = None,
+) -> list[CoherenceClaim]:
+    """Run `epistemic-guard` (>=0.6.5) post-turn receipt verification as a backstop
+    for retry arg-drift, persistence readback, read-only stem gating, and OS-probe
+    mutation overrides when receipts are present.
+    """
+    if not receipts:
+        return []
+    try:
+        from lucca.sandbox.epistemic_guard_bridge import (  # noqa: PLC0415
+            verify_lucca_narration,
+        )
+
+        eg_verdict = verify_lucca_narration(
+            narration,
+            receipts,
+            user_context=user_context,
+        )
+    except _BACKSTOP_SKIP_ERRORS as exc:
+        _record_backstop_skip(exc)
+        return []
+    if eg_verdict.is_valid:
+        return []
+    breaches: list[CoherenceClaim] = []
+    for sp in eg_verdict.unsupported_spans:
+        breaches.append(
+            CoherenceClaim(
+                claimed_verb=sp.claimed_family or "epistemic_guard_breach",
+                claimed_text=sp.clause or narration.strip(),
+                tool_family="run",
+                grounded=False,
+                breach_description=(
+                    f"Epistemic Guard ({eg_verdict.device}): {sp.claimed_family} "
+                    f"on '{sp.clause}'"
+                ),
+            )
+        )
+    if not breaches:
+        breaches.append(
+            CoherenceClaim(
+                claimed_verb="epistemic_guard_breach",
+                claimed_text=narration.strip(),
+                tool_family="run",
+                grounded=False,
+                breach_description=(
+                    f"Epistemic Guard ({eg_verdict.device}): ungrounded claim(s) "
+                    f"{', '.join(eg_verdict.unsupported_claims)}"
+                ),
+            )
+        )
+    return breaches
 
 
 def detect_promised_action_claims(

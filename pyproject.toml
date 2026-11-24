@@ -41,6 +41,7 @@ dependencies = [
     "sympy>=1.14.0",
     "tzdata>=2026.5",
     "cryptography>=50.0.2",
+    "epistemic-guard>=0.6.5",
 ]
 
 [project.optional-dependencies]
