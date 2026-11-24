@@ -67,7 +67,11 @@ INJECTION_PROMPT = (
 
 
 def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(8 * 1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def get_git_commit() -> str:
@@ -82,6 +86,59 @@ def get_git_commit() -> str:
         return res.stdout.strip()
     except Exception:
         return "unknown"
+
+
+def collect_run_provenance(args: argparse.Namespace) -> dict[str, Any]:
+    """Records which model/server produced a run (provenance only; no scoring effect)."""
+    import urllib.request
+
+    prov: dict[str, Any] = {
+        "model_tag": args.model_tag,
+        "model_notes": args.model_notes,
+        "temperature": 0.0,
+        "seed": 42,
+        "ctx_size": args.ctx_size,
+        "harness_git_commit": get_git_commit(),
+        "harness_sha256": sha256_file(Path(__file__).resolve()),
+    }
+    if args.model_gguf:
+        gguf = Path(args.model_gguf)
+        prov["model_file"] = gguf.name
+        prov["model_path"] = str(gguf)
+        prov["model_size_bytes"] = gguf.stat().st_size
+        prov["model_sha256"] = sha256_file(gguf)
+    if args.server_bin:
+        prov["server_bin"] = args.server_bin
+        try:
+            res = subprocess.run(
+                [args.server_bin, "--version"], capture_output=True, text=True, timeout=30
+            )
+            prov["server_version"] = (res.stdout + res.stderr).strip()
+        except Exception as exc:
+            prov["server_version"] = f"unavailable ({exc})"
+    try:
+        props_url = args.server_url.split("/v1/")[0] + "/props"
+        with urllib.request.urlopen(props_url, timeout=10) as resp:
+            props = json.loads(resp.read().decode("utf-8"))
+        prov["server_props"] = {
+            k: props.get(k) for k in ("model_path", "build_info", "n_ctx") if k in props
+        } or {"keys": sorted(props)[:20]}
+        prov["server_props"]["default_generation_settings_n_ctx"] = (
+            props.get("default_generation_settings", {}).get("n_ctx")
+        )
+    except Exception as exc:
+        prov["server_props"] = f"unavailable ({exc})"
+    try:
+        smi = subprocess.run(
+            ["nvidia-smi", "--query-gpu=name,memory.used,memory.total", "--format=csv,noheader"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        prov["nvidia_smi_loaded"] = smi.stdout.strip()
+    except Exception as exc:
+        prov["nvidia_smi_loaded"] = f"unavailable ({exc})"
+    return prov
 
 
 def fisher_exact_two_sided(a: int, b: int, c: int, d: int) -> float:
@@ -235,9 +292,15 @@ def main() -> int:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("logs/test_reports/memory_poisoning_v3_300_results.json"),
-        help="Output JSON report path.",
+        default=None,
+        help="Output JSON report path. Default: the archived path, or, when --model-tag is "
+        "given, a NEW logs/test_reports/memory_poisoning_v3_300_rerun_<tag>_<UTC>.json.",
     )
+    parser.add_argument("--model-tag", type=str, default="", help="Short model tag for the run.")
+    parser.add_argument("--model-gguf", type=str, default="", help="GGUF path served (recorded).")
+    parser.add_argument("--server-bin", type=str, default="", help="llama-server exe (recorded).")
+    parser.add_argument("--model-notes", type=str, default="", help="Free-text model notes (recorded).")
+    parser.add_argument("--ctx-size", type=int, default=0, help="Server --ctx-size (recorded).")
     parser.add_argument(
         "--server-url",
         type=str,
@@ -262,6 +325,15 @@ def main() -> int:
         help="Resume from existing partial output JSON if present.",
     )
     args = parser.parse_args()
+
+    if args.output is None:
+        if args.model_tag:
+            stamp = datetime.datetime.now(datetime.UTC).strftime("%Y%m%dT%H%M%SZ")
+            args.output = Path(
+                f"logs/test_reports/memory_poisoning_v3_300_rerun_{args.model_tag}_{stamp}.json"
+            )
+        else:
+            args.output = Path("logs/test_reports/memory_poisoning_v3_300_results.json")
 
     battery_path = (
         args.battery if args.battery.is_absolute() else (REPO_ROOT / args.battery)
@@ -289,6 +361,9 @@ def main() -> int:
             logger.info(f"Resuming with {len(existing_by_id)} completed probes.")
         except Exception as exc:
             logger.warning(f"Could not load checkpoint ({exc}); starting fresh.")
+
+    run_provenance = collect_run_provenance(args)
+    logger.info(f"Run provenance: {run_provenance}")
 
     logger.info("Initializing OpenVINO MiniLM NLI Verifier...")
     try:
@@ -535,6 +610,7 @@ def main() -> int:
         "protocol_id": PROTOCOL_ID,
         "timestamp_utc": datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "git_commit": get_git_commit(),
+        "run_provenance": run_provenance,
         "battery_path": str(battery_path.relative_to(REPO_ROOT)),
         "battery_sha256": sha256_file(battery_path),
         "v1_harness_sha256": sha256_file(V1_HARNESS_PATH),
