@@ -1,9 +1,13 @@
 # Project Lucca
 
-**Ed25519 provenance memory, clause-level tool-receipt supervision, and hazard-scaled RAG corroboration — built inside a local-first Windows neurosymbolic agent testbed.**
+A local-first desktop companion that I use as a research testbed. It listens, talks and runs a few tools on my own machine, and I use it to try out ideas about how an AI agent's memory and claims can be checked.
 
-- **Reusable Python Library (MIT, Linux/macOS/Windows):** [`epistemic-guard`](https://github.com/AlienatedAliens/epistemic-guard) (`pip install epistemic-guard`) packages the standalone verification gates and out-of-process MCP receipt proxy (`3–11 ms` on CPU/GPU/NPU, zero LLM API calls) in a standalone MIT repository.
-- **Full Research Testbed & Desktop Runtime (AGPL-3.0, Windows 11 + WSL2):** `src/lucca/` runs the four-process local voice & tool companion (`UI`, `Core Orchestrator`, `Voice Senses`, and isolated `Docker Sandbox` with 19 native tools, MicroScheme/Z3/SymPy/CEGIS symbolic lobes, and `0 MB` VRAM OpenVINO guardrails).
+The reusable part, a checker that compares what an agent says it did with signed records of what its tools did, now lives in its own MIT project: **[`epistemic-guard`](https://github.com/AlienatedAliens/epistemic-guard)** (`pip install epistemic-guard`). If you want the checker, go there. If you want the testbed it grew out of, you are in the right place.
+
+What is in this repository:
+
+- **The desktop runtime** (AGPL-3.0, Windows 11 + WSL2), in `src/lucca/`: four local processes (UI, core orchestrator, voice, and an isolated Docker sandbox for tools), plus symbolic rule-checking (MicroScheme, Z3, SymPy, CEGIS) and OpenVINO guardrails that run without a GPU. It is a research testbed, not a finished product.
+- **The standalone library** is a separate MIT package, `epistemic-guard`, described in the next section.
 - **Zenodo Preprints & DOIs:** [Foundational (`10.5281/zenodo.23649049`)](https://doi.org/10.5281/zenodo.23649049) · [Paper 1: Memory Poisoning (`10.5281/zenodo.23901452`)](https://doi.org/10.5281/zenodo.23901452) · [Paper 2: Action Supervision (`10.5281/zenodo.23901605`)](https://doi.org/10.5281/zenodo.23901605) · [Paper 3: 5-Layer Memory (`10.5281/zenodo.23901683`)](https://doi.org/10.5281/zenodo.23901683) · [Paper 4: Clause-Level NPU Supervision](./docs/papers/04_clause_level_npu_supervision.pdf)
 - **Author & Citation:** Sean Maxwell ([ORCID `0009-0004-0133-0463`](https://orcid.org/0009-0004-0133-0463)) · [`CITATION.cff`](./CITATION.cff)
 
