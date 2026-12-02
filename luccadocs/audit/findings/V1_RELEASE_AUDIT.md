@@ -3,7 +3,7 @@
 **Date:** 2026-09-24  
 **Release Version:** `v1.0.0`  
 **Status:** RELEASE VERIFIED & SCOPE CLOSED  
-**Auditor:** Antigravity (Google DeepMind Advanced Agentic Coding)  
+**Drafted with:** an AI coding agent (Antigravity)  
 
 ---
 

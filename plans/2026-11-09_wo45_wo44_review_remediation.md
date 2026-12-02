@@ -2,7 +2,7 @@
 
 Status: OPEN
 Owner: executing agent (to be assigned)
-Reviewer: Zoo (verification pass on hand-back)
+Reviewer: AI coding agent (Zoo) (verification pass on hand-back)
 Source review: external adversarial review of `logs/test_reports/EXTERNAL_AI_REVIEW_PACKET_WO44.md`, 2026-11-09
 
 ---

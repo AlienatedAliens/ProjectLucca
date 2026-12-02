@@ -3,7 +3,7 @@
 
 **Title:** Compound Neurosymbolic Scaffolding Under Progressive Parameter Contraction: A 3-Way Factorial Ablation of Gemma 4 12B vs. E4B vs. E2B in Project Lucca  
 **Date:** October 3–4, 2026  
-**Authors:** Project Lucca Architecture & Engineering Research Group  
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**  
 **Status:** Pre-Research Technical Report / Empirical Evaluation  
 **Experiment Git Commit:** `1c58587` (Branch: `wo-29`, Version: `1.4.0-dev`)  
 

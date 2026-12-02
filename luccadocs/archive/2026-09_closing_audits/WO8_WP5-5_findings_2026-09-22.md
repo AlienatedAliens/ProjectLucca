@@ -1,7 +1,7 @@
 # WO-8 WP-5.5 Findings — Post-Gemini Verification, Test/Code Co-Review & A1 Battery Rerun
 
 **Date:** 2026-09-22
-**Author:** Zoo (verification + test/code co-review pass after Gemini session terminated mid-job)
+**Drafted with:** an AI coding agent, Zoo (verification + test/code co-review pass after Gemini session terminated mid-job)
 **Commits:** `c032882`, `dcd13f7`, `6dea387`, plus this pass
 **Scope:** Verification of Gemini's uncommitted working tree, root-cause of the
 unpack crash, extensive review of the A1 test code **alongside** the code it

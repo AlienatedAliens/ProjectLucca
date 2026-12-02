@@ -3,7 +3,7 @@
 
 **Protocol ID:** `PROTO-LUCCA-2026-10-04-PAL-OFF`  
 **Date Pre-Registered:** October 4, 2026  
-**Authors:** Project Lucca Architecture & Engineering Research Group  
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**  
 **Status:** Pre-Registered Experimental Protocol (Frozen Prior to Execution)  
 **Target Silicon:** NVIDIA GeForce RTX 5080 Laptop GPU (16,303 MiB GDDR7 VRAM, Headless Compute)  
 

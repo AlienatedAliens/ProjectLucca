@@ -5,7 +5,7 @@
 **Version:** 1.35.6-stable  
 **Release Tag:** `v1.35.6-stable`  
 **Date:** October 5, 2026  
-**Authors:** Project Lucca Architecture Notes  
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**  
 **Target Platform:** Consumer Edge (NVIDIA GeForce RTX 5080 Laptop GPU, 16,303 MiB GDDR7 VRAM, Headless Compute)  
 **Status:** System Architecture Specification (v1.35.6)  
 

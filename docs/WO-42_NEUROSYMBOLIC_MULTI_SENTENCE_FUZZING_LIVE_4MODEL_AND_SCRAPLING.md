@@ -5,7 +5,7 @@ doc_status: completed_and_verified
 work_order_id: WO-42
 created_at: 2026-11-06
 completed_at: 2026-11-06
-author: Sean Maxwell & Antigravity
+author: "Sean Maxwell (maintainer); drafted with an AI coding agent (Antigravity)"
 predecessor: WO-41
 target_repository: C:\Projects\ProjectLucca
 runtime_root: C:\ProjectLucca

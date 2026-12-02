@@ -1,7 +1,7 @@
 # Master Index: Studio Roadmap External Evidence Research (R2)
 
 **Directory:** `luccadocs/research/studio_roadmap_r2/`  
-**Author:** Antigravity (Gemini)  
+**Drafted with:** an AI coding agent (Antigravity, Gemini)  
 **Consumer:** Fable 5.1 (author of `luccadocs/specs/STUDIO_CAPABILITY_ROADMAP.md`)  
 **Date:** 2026-09-21  
 

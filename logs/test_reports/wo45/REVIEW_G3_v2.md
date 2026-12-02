@@ -10,7 +10,7 @@
 >
 > The G4 conditions below still apply. G4 cannot start until A-1 is resolved.
 
-Reviewer: Zoo · Reviewed HEAD: `cc805f4` · Date: 2026-11-10
+Reviewer: AI coding agent (Zoo) · Reviewed HEAD: `cc805f4` · Date: 2026-11-10
 
 ## Verdict: **G3 v2 ACCEPTED, WITH BINDING REPORTING CONSTRAINTS. G4 may start under conditions G4-1..G4-6.**
 

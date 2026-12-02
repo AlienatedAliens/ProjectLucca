@@ -1,6 +1,6 @@
 # WO-45 Reviewer Sign-off — Gate G2 + G3
 
-Reviewer: Zoo · Reviewed HEAD: `fd7aaa8` · Date: 2026-11-10
+Reviewer: AI coding agent (Zoo) · Reviewed HEAD: `fd7aaa8` · Date: 2026-11-10
 
 ## Verdict
 

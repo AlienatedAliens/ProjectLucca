@@ -1,6 +1,6 @@
 # WO-45 Reviewer Sign-off — Gate G4 (with remediation orders)
 
-Reviewer: Zoo · Reviewed HEAD: `6629d18` · Date: 2026-11-11
+Reviewer: AI coding agent (Zoo) · Reviewed HEAD: `6629d18` · Date: 2026-11-11
 Audit scripts (ephemeral, gitignored): `scratch/zoo_g4_audit.py`, `scratch/zoo_g4_audit2.py`.
 
 ## Verdict

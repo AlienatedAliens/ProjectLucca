@@ -1,7 +1,7 @@
 # Work Order 39 (WO-39): Total Benchmark Decontamination & Completion of Lucca's 6 General Reasoning Structures + Self-Modifying Mind Loop
 
 **Status:** IN EXECUTION
-**Author:** Sean Maxwell & Antigravity
+**Maintained by:** Sean Maxwell. Drafted with an AI coding agent (Antigravity).
 **Date:** 2026-11-03
 **Target Repository:** `C:\Projects\ProjectLucca`
 

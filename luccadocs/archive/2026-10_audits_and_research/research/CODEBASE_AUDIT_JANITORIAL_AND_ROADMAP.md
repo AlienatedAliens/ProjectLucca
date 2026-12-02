@@ -2,7 +2,7 @@
 
 **Date:** 2026-09-30  
 **Version:** 1.3.0  
-**Authors:** Project Lucca Architecture & Engineering  
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**  
 **Status:** Living Engineering Audit & Action Roadmap  
 **Methodology Grounding:** Zero-Estimate Principle (Derived strictly from live workstation execution, physical telemetry, and verified repository AST)
 

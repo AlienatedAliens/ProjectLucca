@@ -10,7 +10,7 @@ related_adrs: [ADR-0008, ADR-0009, D-ARCH-05, D-BRAIN-05, D-AFF-01, D-SUP-01, D-
 verification: artifact-sourced (RESULTS.md & logs/test_reports/)
 ```
 
-**Authors:** Project Lucca Audio, Concurrency & Systems Engineering Group
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**
 **Date:** November 3, 2026 (`v1.47.0` / `WO-39` Baseline)
 **Hardware Platform:** MSI Vector 16 HX AI — Intel Core Ultra 9 275HX (24 cores), Intel AI Boost NPU (`PCI\VEN_8086&DEV_AD1D` via OpenVINO), NVIDIA GeForce RTX 5080 Laptop GPU (16,303 MiB GDDR7, `Disp.A: Off`), Realtek WASAPI Audio
 

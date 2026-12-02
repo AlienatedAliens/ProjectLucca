@@ -10,7 +10,7 @@ related_adrs: [D-BRAIN-05, D-ROUT-02, D-COG-01]
 verification: artifact-sourced (RESULTS.md & data/benchmarks/MANIFEST.yaml)
 ```
 
-**Authors:** Project Lucca Architecture Notes
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**
 **Date:** October 3–19, 2026 (`v1.35.6`–`v1.45.0` / `WO-36` Baseline)
 **Hardware Platform:** NVIDIA GeForce RTX 5080 Laptop GPU (16,303 MiB GDDR7 VRAM, Headless Compute `Disp.A: Off`)
 **Evaluator Commits:** Multiple progression commits (`1c58587` harness, `dec0d79` grader, `f20537fe` closeout baseline, `f7c98a0` `cache_prompt: false` deterministic repro, `b340ce0` Block B4 sealed 100, and `v1.45.0` `WO-36`)

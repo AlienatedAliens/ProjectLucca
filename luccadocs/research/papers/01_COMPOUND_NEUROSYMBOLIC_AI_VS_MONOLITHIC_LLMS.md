@@ -9,7 +9,7 @@ submission_status: overview_only (defers all empirical claims to Paper 06, Paper
 verification: artifact-sourced (RESULTS.md & data/benchmarks/MANIFEST.yaml)
 ```
 
-**Authors:** Project Lucca Architecture & Engineering Research Group
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**
 **Date:** November 3, 2026 (`v1.47.0` / `WO-39` Baseline)
 **Hardware Platform:** NVIDIA GeForce RTX 5080 Laptop GPU (16,303 MiB GDDR7 VRAM, `Disp.A: Off`), Intel Core Ultra 9 275HX (24 cores), Intel AI Boost NPU (OpenVINO), 64 GB DDR5-5600
 

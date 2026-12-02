@@ -2,7 +2,7 @@
 
 **Status:** **RATIFIED 2026-09-21 & ENFORCED (`WO-12` Rung A1 & `WO-39` Study 1)** as [`D-MEM-04`](../DECISIONS.md) (owner decisions recorded in §7). Implemented in `0006_autobiographical.sql`, `cascade.py`, `gate.py`, and `prompt_builder.py` (`_render_partitioned_memories`).
 **Date:** 2026-09-21
-**Author:** Zoo (Fable 5.1, architect), at the owner's request
+**Drafted with:** an AI coding agent, Zoo (Fable 5.1, architect), at the owner's request
 **Why this document exists:** the owner's goals *Introspective Accuracy, Individuation, Functional Coherence, Autobiographical Coherence* appear **nowhere** in the repository (roadmap, ADRs, research specs, archive). They were held in conversation and never written down, and the memory doctrine that protects against confabulation (ADR-006 / AGENTS.md §2.1) — correctly applied — has produced a companion with **no record of her own words, actions, beliefs or revisions across sessions**. This document recaptures the goals, defines them so they can be tested, shows what already exists, and proposes a doctrine-compatible design.
 
 ---

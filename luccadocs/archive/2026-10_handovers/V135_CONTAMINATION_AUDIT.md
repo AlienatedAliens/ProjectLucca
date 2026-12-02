@@ -1,7 +1,7 @@
 # Project Lucca v1.35 — Benchmark Contamination Audit & Test-Set Decision
 
 **Audit Date:** 2026-10-03  
-**Auditor:** Antigravity AI Engineering Assistant  
+**Drafted with:** an AI coding agent (Antigravity)  
 **Target:** Final Empirical Verification Battery Selection for v1.35  
 
 ---

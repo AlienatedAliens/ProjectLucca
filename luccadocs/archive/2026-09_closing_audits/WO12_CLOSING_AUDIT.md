@@ -1,7 +1,7 @@
 # Work Order 12 Closing Audit Report — Autobiographical Memory & Belief Model Completion
 
 **Date:** 2026-09-23  
-**Auditor:** Project Lucca Architecture & Quality Assurance Team  
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**  
 **Scope:** WO-12.0 through WO-12.6 (Full Mission Delivery)  
 **Target Repository:** `C:\Projects\ProjectLucca`  
 **Plan of Record:** `plans/2026-09-23_wo12_belief_model_completion.md` (`c4cd74c`)  

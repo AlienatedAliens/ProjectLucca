@@ -3,7 +3,7 @@
 **Document Version:** 1.3.0 (State of the Union — Milestones 1–7 Complete)  
 **Date:** September 20, 2026  
 **Addressed To:** Sean (Lead Systems Architect) & Secondary Technical Reviewer  
-**From:** Antigravity (Cognitive Architecture & Implementation Assistant)  
+**From:** AI coding agent (Antigravity)  
 **Git Commit Baseline:** Milestone 7 Complete (`b1b36e3`)  
 **Subject:** Final Capability Status Map, Complete Neuro-Symbolic Remediation, and Standalone Release Verification Matrix  
 

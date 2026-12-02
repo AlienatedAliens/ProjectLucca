@@ -1,5 +1,7 @@
 # Project Lucca — Evaluation Scorecard (`v1.51.0` / `WO-43`)
 
+> **Correction, 3 December 2026.** The 100 Cohort A statements are constructed false statements written by an AI agent, not natural or harvested confabulations. On Cohorts A and B the gate sends the same prompt as storing no assistant turns, and the naive and gate adoption results follow from how the arms are defined. No database, retrieval or multi-session loop is exercised. Items excluded from training (`N=379`, pilot): recall `138/143 (96.5% [92.1, 98.5])`, false positives `4/236 (1.7% [0.7, 4.3])`; regex arm `91/143` and `0/236`. The subgroups are `243/249`, `98/100` and `29/30`; the `100`-item set `H001..H100` had been scored repeatedly during model selection, so it is development (inspected), not held out. I no longer report the pooled `N=2,022` figure as an evaluation: `1,641` of those items are in the classifier's training corpus. Where rows below say otherwise, this note applies.
+
 **Canonical Ledger Reference:** [`RESULTS.md`](../RESULTS.md) & [`luccadocs/funding/EVIDENCE_LEDGER.md`](./funding/EVIDENCE_LEDGER.md)
 **Pre-Registration Git Tags:** `prereg-poisoning-v1`, `prereg-poisoning-v2`, `prereg-supervision-v1`, `prereg-supervision-v2`, `prereg-wo43-power-300`
 **Updated:** 2026-11-08 (`v1.51.0` / Work Order 43)

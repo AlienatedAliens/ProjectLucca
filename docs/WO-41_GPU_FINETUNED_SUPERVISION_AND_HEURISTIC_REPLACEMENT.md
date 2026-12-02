@@ -4,7 +4,7 @@
 doc_status: active_work_order
 work_order_id: WO-41
 created_at: 2026-11-06
-author: Sean Maxwell & Antigravity
+author: "Sean Maxwell (maintainer); drafted with an AI coding agent (Antigravity)"
 baseline_commit: 3d8f051
 target_repository: C:\Projects\ProjectLucca
 hardware_training_target: NVIDIA GeForce RTX 5080 Laptop GPU (16 GB VRAM)

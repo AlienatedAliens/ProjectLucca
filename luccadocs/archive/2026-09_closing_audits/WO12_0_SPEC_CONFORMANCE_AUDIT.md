@@ -2,7 +2,7 @@
 ## D-MEM-04 Autobiographical Memory & Self-Model (Rung A1)
 
 **Date:** 2026-09-23  
-**Auditor:** Project Lucca Architecture & Quality Assurance Team  
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**  
 **Scope:** WO-12.0 Spec-Conformance Audit against `AUTOBIOGRAPHICAL_MEMORY_AND_SELF_MODEL.md`  
 **Target Repository:** `C:\Projects\ProjectLucca`  
 **Commit Baseline:** `c4cd74c` (WO-12 Plan)  

@@ -4,7 +4,7 @@
 **Title:** Project Lucca v1.35 System Architecture & Gemma 4 E2B Technical Specification  
 **Version:** 1.35.0-canonical  
 **Date:** October 2026  
-**Authors:** Project Lucca Architecture & Engineering Research Group  
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**  
 **Target Platform:** Local Sovereign Edge Workstation & Ultra-Low-Power Silicon (NVIDIA GeForce RTX 5080 Laptop GPU, 16 GB GDDR7 VRAM)  
 **Status:** Approved Architectural Specification  
 

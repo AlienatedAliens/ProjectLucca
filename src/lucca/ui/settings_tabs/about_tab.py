@@ -77,7 +77,7 @@ class AboutTab(QWidget):
             <h4 style="color: #ffd700; border-bottom: 1px solid #4a62a8; padding-bottom: 4px; margin-top: 14px;">Technology Stack & Acknowledgments</h4>
             <p style="color: #ffffff; line-height: 1.5;">
                 Engineered with Python 3.12, PyQt6, PyZMQ, Kokoro-ONNX, Faster-Whisper, SQLite-vec, RapidFuzz, and MicroScheme.
-                Developed in pair programming with Google DeepMind Advanced Agentic Coding.
+                Developed with AI coding agents.
             </p>
 
             <p style="color: #889ec8; font-size: 11px; margin-top: 12px; text-align: center;">

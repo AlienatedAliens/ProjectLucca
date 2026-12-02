@@ -2,7 +2,7 @@
 **Specification 32 // Project Lucca Core Architecture**
 **Version:** 1.3.0 Production
 **Status:** ACTIVE
-**Author:** Google DeepMind / Project Lucca Architecture Team
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**
 **Last Updated:** September 30, 2026
 
 ---

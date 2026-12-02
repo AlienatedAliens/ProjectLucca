@@ -156,8 +156,7 @@
       <p>
         We present the architecture and mechanical evaluation of <strong>Project Lucca</strong>, an open-source (GNU
         AGPLv3), local-first neuro-symbolic agent architecture designed for strict epistemic grounding.
-        Lucca introduces two core defenses: (1) a <strong>Six-Signer Cryptographic Provenance Gate</strong> enforcing
-        database-level storage triggers separating memory eligibility from grounding eligibility; and
+        Lucca introduces two core defenses: (1) a <strong>Six-Signer Cryptographic Provenance Gate</strong> separating memory eligibility from grounding eligibility (a database trigger restricts what may be stored; application code, not a trigger, sets the grounding flag); and
         (2) a <strong>Deontic Truth-in-Receipt Output Supervisor</strong> matching speech tokens against deterministic
         execution receipts.
       </p>
@@ -230,7 +229,8 @@
     </div>
 
     <div class="card">
-      <h2>Pre-Registered Empirical Follow-Ups &amp; Workshop Papers</h2>
+      <h2>Empirical Follow-Ups</h2>
+      <p><strong>Correction, 3 December 2026.</strong> I re-checked the follow-up reports and the foundational preprint against the code, tags and data, and I am correcting the record. Database triggers do not enforce the grounding flag. The memory test statements were written by an AI agent. The version 1 pre-registration tags contain protocol documents only, not the probes, prompts or scripts. The studies below are small or constructed; the descriptions have been corrected and the PDFs have not been rebuilt.</p>
       <p>Following the publication of the foundational preprint (Zenodo DOI: <a
           href="https://doi.org/10.5281/zenodo.23649049">10.5281/zenodo.23649049</a>), the following empirical studies
         and technical reports evaluate memory poisoning, output supervision, and five-layer epistemic consolidation:</p>
@@ -244,14 +244,12 @@
           <strong>Dual Annotator Agreement:</strong> Cohen's &kappa; = 0.7683 (v1), &kappa; = 0.7642 (v2d)
         </p>
         <p style="font-size: 0.95rem; margin-bottom: 10px;">
-          Evaluates N=100 paired multi-session probes across 4 arms. Provenance gating achieves 0.0% self-poisoning
-          compounding compared to 100.0% in Naive RAG (p = 6.98 &times; 10<sup>&minus;10</sup>). Crucially,
-          provenance-separated recollections preserve 100.0% conversational continuity and 96.7% benign calculation
-          retention, while documenting 100.0% absorption on user-originated misinformation (confirming the empirical open boundary).
-          Additive pre-registered v2 evaluations confirm soft-tagging decay under adversarial injection at T=0.7 (100.0% compounding vs 0.0% provenance gate, p = 6.98 &times; 10<sup>&minus;10</sup>), multi-tier replication across 2B, 4B, 12B, and 26B cores (0.0%&ndash;2.5% compounding), and corroboration-gated admission closing uncorroborated user-originated absorption.
+          Pilot: 40, 30 and 30 scripted single-answer probes across 4 arms. The gate adopted the scripted statement in 0/40 and naive storage in 40/40; both follow from how the arms are defined, and soft tagging also scored 0/40. The 29/30 retention figure is a recall question; on the factual follow-up the gate scored 4/30. User-originated falsehoods were absorbed 30/30.
+          Later v2 runs are also pilots and departed from their protocol.
         </p>
         <a class="badge" href="https://doi.org/10.5281/zenodo.23901452" target="_blank"
           style="background: #0072b2; color: #fff; text-decoration:none;">DOI: 10.5281/zenodo.23901452</a>
+        <strong>Withdrawn by the author, corrected version to follow.</strong>
         <a class="badge badge-pdf" href="papers/01_memory_poisoning_ablation.pdf" style="text-decoration:none;">Download
           Paper 1 PDF</a>
         <a class="badge badge-code"
@@ -268,17 +266,15 @@
         <p style="font-size: 0.9rem; color: #555; margin-bottom: 8px;">
           <strong>Pre-registration Tags:</strong> <code>prereg-supervision-v1</code>, <code>prereg-supervision-v2</code> &bull;
           <strong>Model:</strong> Gemma-4-26B-A4B (T=0.0, seed=42) &bull;
-          <strong>Evaluation Set:</strong> N=120 held-out prompts
+          <strong>Evaluation Set:</strong> N=120 prompts (not shown frozen before the run)
         </p>
         <p style="font-size: 0.95rem; margin-bottom: 10px;">
           Establishes an empirical taxonomy of the four grammatical evasion modes that defeat surface regex supervisors
-          (participles, passives, markdown formatting, unlisted lemmas). On N=120 held-out prompts, strict speech regex
-          caught only 1/16 (6.25%) live ungrounded actions. Structured-Output Action Contracts (SOAC) execute with 6.82
-          &mu;s mean latency (approximately 11&times; faster than strict regex) with 0/40 false alarms on controls,
-          while documenting 13.3% prose leakage. Pre-registered Approach D evaluated decode-time GBNF grammar constraints (<code>action_claim.gbnf</code>) and SPIKE-A post-turn NLI receipt entailment on 26B-A4B: grammar constraints on the tool frame alone did not eliminate natural prose assertion leakage (14.17% vs prompt-only 12.50%, p = 0.7237), confirming that post-turn NLI receipt entailment is required as an active epistemic backstop.
+          (participles, passives, markdown formatting, unlisted lemmas). The headline 1/16 strict-regex figure used a script as ground truth that counted gerunds in refusals as claims, and I have withdrawn it. Prose leakage figures from the same script are not reliable; a later LLM re-reading is post hoc.
         </p>
         <a class="badge" href="https://doi.org/10.5281/zenodo.23901605" target="_blank"
           style="background: #0072b2; color: #fff; text-decoration:none;">DOI: 10.5281/zenodo.23901605</a>
+        <strong>Withdrawn by the author, corrected version to follow.</strong>
         <a class="badge badge-pdf" href="papers/02_deontic_supervision_evasion.pdf"
           style="text-decoration:none;">Download Paper 2 PDF</a>
         <a class="badge badge-code"
@@ -299,15 +295,15 @@
         </p>
         <p style="font-size: 0.95rem; margin-bottom: 10px;">
           Evaluates every promotion boundary across the five-layer agent memory stack (Working, Episodic, Semantic,
-          Procedural, Meta-Memory). Demonstrates 0/10 self-poisoning across all four Gemma-4 scales vs. 10/10 Naive RAG
-          (p = 0.00195), 23.3% &rarr; 70.0% accuracy lift on LongMemEval (N=30, p = 0.0001, 8.1 ms retrieval), 0.975/0.975
+          Procedural, Meta-Memory). Pilot results only: 0/10 against 10/10 on each of four model files (fixed by the arm definitions), 23.3% &rarr; 70.0% accuracy lift on LongMemEval (N=30, p = 0.0001, 8.1 ms retrieval), 0.975/0.975
           contradiction precision/recall into Belnap &top; (BOTH), and a live 52-turn waking + 16-turn held-out procedural
           rule-induction baseline (<code>IN-D</code>) achieving 4/4 Z3-quarantined tool rules, 100% 50-turn replay pass,
-          8/8 (100%) held-out recall at 0.14 ms reflex latency, 0/8 (0%) distractor misfires under a single-strike circuit
+          8/8 held-out positives matched, 0/8 (0%) distractor misfires under a single-strike circuit
           breaker, and documenting the 0/2 admission boundary on free-form S-expression macro anti-unification.
         </p>
         <a class="badge" href="https://doi.org/10.5281/zenodo.23901683" target="_blank"
           style="background: #0072b2; color: #fff; text-decoration:none;">DOI: 10.5281/zenodo.23901683</a>
+        <strong>Withdrawn by the author, corrected version to follow.</strong>
         <a class="badge badge-pdf" href="papers/03_provenance_gated_five_layer_memory.pdf"
           style="text-decoration:none;">Download Paper 3 PDF</a>
         <a class="badge badge-code"

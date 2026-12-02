@@ -5,7 +5,7 @@
 **Version:** 1.37.0-stable  
 **Release Tag:** `v1.37.0-stable`  
 **Date:** October 12, 2026  
-**Authors:** Project Lucca Core Architecture  
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**  
 **Target Platform:** Consumer Edge Workstation (NVIDIA GeForce RTX 5080 Laptop GPU, 16,303 MiB GDDR7 VRAM, Windows 11 WSL2 Ubuntu, Headless Local Compute)  
 **Status:** Active System Architecture Specification (v1.37.0)  
 

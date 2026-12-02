@@ -1,8 +1,7 @@
 # Project Lucca: A Sovereign, Local-First Neuro-Symbolic Cognitive Architecture with Bidirectional Event Arbitration, Epistemic Provenance Synthesis, and Affective Continuity
 
-**Authors:** Project Lucca Architecture & Engineering Group  
-**Lead Systems Architect:** Sean  
-**Cognitive Architecture & Implementation Assistant:** Antigravity  
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**  
+**Drafted with:** an AI coding agent (Antigravity)  
 **Date:** September 2026 (Revision 1.2.1)  
 **Document Classification:** Academic Whitepaper & Canonical System Specification  
 **Git Commit Baseline:** `3837ff7` (Clean working tree; commit `3837ff7e767dcd33b3f7ea82573f797302dc7773`)  

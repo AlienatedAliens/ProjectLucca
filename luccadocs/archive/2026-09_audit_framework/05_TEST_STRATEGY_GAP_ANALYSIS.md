@@ -1,6 +1,6 @@
 # 05 — Test-Strategy Gap Analysis: A1 Self-Model, Seeded RAG, FULL_LOOP, Research
 
-**Author:** Zoo (Fable 5.1), reviewer role
+**Drafted with:** an AI coding agent, Zoo (Fable 5.1), reviewer role
 **Date:** 2026-09-21T17:00Z
 **Baseline commit:** `9506ced` (Rung A1 delivered)
 **Trigger:** Owner question after A1 sign-off — *"Do we actually have live tests and fuzz tests for all of the new systems? Should we not be testing seeded RAG, multi-step thinking, research abilities? Where are we now?"*

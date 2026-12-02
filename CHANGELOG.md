@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Correction, 3 December 2026
+- I re-checked earlier entries and reports against the code and data; where they differ, this entry applies. SQLite triggers do not enforce the grounding flag. The memory-ablation statements were written by an AI agent, not harvested. `prereg-poisoning-v1` and `prereg-supervision-v1` contain protocols only. The `N=2,022` clause-classifier battery is mostly training data, and Paper 4's regex baseline is `337/471`, not `54/471`.
+- Group, company and tool bylines replaced.
+
 ### Added — Work Order 42 (`WO-42`): Clause-Level Neurosymbolic Classifiers, Multi-Sentence & Property-Based Fuzzing, Live 4-Model E2E Verification, and Scrapling Research Stack Upgrade (2026-11-06)
 - **Phase 1 — Clause/Sentence-Level Neurosymbolic Architecture (`action_claim_verifier_ov`, `proof_policy_hazard_ov`, `router_intent_ov` on Intel NPU):**
   - Replaced whole-paragraph neural set-membership guessing in `src/lucca/core/coherence.py` and `src/lucca/sandbox/neural_claim_verifier.py` with a 5-class clause-level speech-act classifier (`BENIGN_CONVERSATIONAL`, `CAPABILITY_DISCLAIMER`, `GROUNDED_FACTUAL_REPORT`, `UNGROUNDED_ACTION_CLAIM`, `LIVE_STATE_FABRICATION`) on the Intel AI Boost NPU (`[1, 128]`, `0.0 MB` RTX 5080 VRAM) paired with deterministic Python tool-family receipt verification (`verify_clause_claims_against_receipts`), solving multi-sentence partial-receipt dilution.

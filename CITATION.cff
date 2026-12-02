@@ -37,6 +37,7 @@ references:
         given-names: Sean
         orcid: "https://orcid.org/0009-0004-0133-0463"
     doi: 10.5281/zenodo.23901452
+    notes: "Withdrawn by the author, corrected version to follow."
     year: 2026
   - type: article
     title: "Why Speech-Regex Action Supervisors Miss Live Output: An Empirical Evasion Taxonomy and Held-Out Structured Action Contract Evaluation"
@@ -45,6 +46,7 @@ references:
         given-names: Sean
         orcid: "https://orcid.org/0009-0004-0133-0463"
     doi: 10.5281/zenodo.23901605
+    notes: "Withdrawn by the author, corrected version to follow."
     year: 2026
   - type: article
     title: "Closing the Epistemic Loop Across the Five Layers of Agent Memory: Cryptographic Provenance, Paraconsistent Bilattices, and Z3-Quarantined Procedural Induction"
@@ -53,4 +55,5 @@ references:
         given-names: Sean
         orcid: "https://orcid.org/0009-0004-0133-0463"
     doi: 10.5281/zenodo.23901683
+    notes: "Withdrawn by the author, corrected version to follow."
     year: 2026

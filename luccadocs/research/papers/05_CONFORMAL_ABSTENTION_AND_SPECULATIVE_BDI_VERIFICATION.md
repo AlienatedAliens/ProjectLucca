@@ -10,7 +10,7 @@ related_adrs: [ADR-003, ADR-004, D-SEC-04, D-AUD-10, D-AUD-13, D-SAND-03, D-SUP-
 verification: artifact-sourced (V1_RELEASE_AUDIT.md, RESULTS.md & tests/test_c1_abstention_acceptance.py)
 ```
 
-**Authors:** Project Lucca Systems Security, Conformal Calibration & Deontic Verification Group
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**
 **Date:** November 3, 2026 (`v1.47.0` / `WO-39` Baseline)
 **Hardware Platform:** Intel Core Ultra 9 275HX + Intel AI Boost NPU (`OpenVINO`) + Ubuntu WSL2 Docker CE (`lucca-file-sandbox`, `--network none`)
 

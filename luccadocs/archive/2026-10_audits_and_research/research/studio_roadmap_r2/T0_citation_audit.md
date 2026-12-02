@@ -1,7 +1,7 @@
 # Track 0: Roadmap Citation Audit
 
 **Document:** `luccadocs/research/studio_roadmap_r2/T0_citation_audit.md`  
-**Author:** Antigravity (Gemini)  
+**Drafted with:** an AI coding agent (Antigravity, Gemini)  
 **Consumer:** Fable 5.1 (author of `luccadocs/specs/STUDIO_CAPABILITY_ROADMAP.md`)  
 **Audit Date:** 2026-09-21  
 **Status:** Complete — Ready for Fable 5.1 and Human Review  

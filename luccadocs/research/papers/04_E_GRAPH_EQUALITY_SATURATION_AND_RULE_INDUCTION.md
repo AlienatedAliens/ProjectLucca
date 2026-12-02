@@ -10,7 +10,7 @@ related_adrs: [ADR-007, D-REAS-05, D-REAS-06, D-SEC-04, D-COG-01]
 verification: artifact-sourced (V1_RELEASE_AUDIT.md, tests/test_l3_lifecycle_proof.py & in_d_latest.json)
 ```
 
-**Authors:** Project Lucca Program Synthesis, Formal Verification & Cognitive Architecture Group
+**Maintained by Sean Maxwell. Internal technical note, not peer reviewed.**
 **Date:** November 3, 2026 (`v1.47.0` / `WO-39` Baseline)
 **Hardware Platform:** Intel Core Ultra 9 275HX (24 cores, Host CPU LISP + Microsoft Z3 `libz3.dll`) + Intel AI Boost NPU (`OpenVINO`) + SQLite WAL (`execution_triples` & `learning_events`)
 

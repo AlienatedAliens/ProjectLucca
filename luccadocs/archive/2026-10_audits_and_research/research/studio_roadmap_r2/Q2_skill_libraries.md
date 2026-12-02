@@ -1,7 +1,7 @@
 # Research Deep Dive: Q2 — Skill-Library Learning Under Sparse Data
 
 **Document:** `luccadocs/research/studio_roadmap_r2/Q2_skill_libraries.md`  
-**Author:** Antigravity (Gemini)  
+**Drafted with:** an AI coding agent (Antigravity, Gemini)  
 **Consumer:** Fable 5.1 (author of `luccadocs/specs/STUDIO_CAPABILITY_ROADMAP.md`)  
 **Audit & Access Date:** 2026-09-21  
 **Status:** Complete — Ready for Review  

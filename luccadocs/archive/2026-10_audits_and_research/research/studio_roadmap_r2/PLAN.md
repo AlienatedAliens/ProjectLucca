@@ -1,7 +1,7 @@
 # Research Plan: External Evidence for Lucca's Studio Capability Roadmap
 
 **Document:** `luccadocs/research/studio_roadmap_r2/PLAN.md`  
-**Author:** Antigravity (Gemini)  
+**Drafted with:** an AI coding agent (Antigravity, Gemini)  
 **Consumer:** Fable 5.1 (author of `luccadocs/specs/STUDIO_CAPABILITY_ROADMAP.md`)  
 **Owner Gate:** Human approval required before Phase 1 commences  
 **Date:** 2026-09-21  

@@ -4,7 +4,7 @@
 doc_status: active_work_order
 work_order_id: WO-40
 created_at: 2026-11-05
-author: Sean Maxwell & Antigravity
+author: "Sean Maxwell (maintainer); drafted with an AI coding agent (Antigravity)"
 baseline_commit: 0bde164
 pre_wo40_head: f56bb7d
 target_repository: C:\Projects\ProjectLucca

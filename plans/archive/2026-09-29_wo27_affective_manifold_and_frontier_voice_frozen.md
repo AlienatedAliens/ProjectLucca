@@ -3,7 +3,7 @@
 **Target Release:** v1.4-affective-frontier-voice  
 **Hardware Enclave:** Intel Core Ultra 9 275HX + NVIDIA GeForce RTX 5080 Laptop GPU (16.0 GiB physical VRAM, `Disp.A: Off`)  
 **Status:** **Phase 1 Implemented & Verified Green**; Phases 2–5 Planned for Immediate Execution Post-Benchmark  
-**Author:** Antigravity Engineering & Pair-Programming Team  
+**Drafted with:** an AI coding agent (Antigravity)  
 
 ---
 
