@@ -194,8 +194,15 @@ def claim_due_events(
 
     if active_conn is None:
         return []
+    started = False
     try:
         ensure_schedule_table(active_conn)
+        # Take the write lock before reading, so two callers cannot read the same PENDING row.
+        # A caller that already holds a transaction on a connection it passed in keeps it and
+        # commits it; the rowcount check below still stops a second claim of the same event.
+        if not active_conn.in_transaction:
+            active_conn.execute("BEGIN IMMEDIATE")
+            started = True
         cur = active_conn.execute(
             """
             SELECT event_id, event_name, iso_datetime, due_ts,
@@ -206,14 +213,10 @@ def claim_due_events(
             """,
             (current_time,),
         )
-        rows = cur.fetchall()
-        if not rows:
-            return []
-
         claimed: list[ScheduledEvent] = []
-        for r in rows:
+        for r in cur.fetchall():
             ev = _row_to_event(r)
-            active_conn.execute(
+            updated = active_conn.execute(
                 """
                 UPDATE scheduled_events
                 SET status = 'FIRED', fired_at = ?
@@ -221,6 +224,8 @@ def claim_due_events(
                 """,
                 (current_time, ev.event_id),
             )
+            if updated.rowcount != 1:
+                continue  # someone else claimed it first: do not return it
             claimed.append(
                 ScheduledEvent(
                     event_id=ev.event_id,
@@ -233,9 +238,13 @@ def claim_due_events(
                     fired_at=current_time,
                 )
             )
-        if owned is not None:
-            owned.commit()
+        if owned is not None or started:
+            active_conn.commit()
         return claimed
+    except BaseException:
+        if started:
+            active_conn.rollback()
+        raise
     finally:
         if owned is not None:
             owned.close()
